@@ -34,7 +34,9 @@ for (const route of ["/privacy/", "/cookies/"]) {
     await page.reload();
     await expect(page.locator("#onderdeel-2")).toBeInViewport();
     await expect(
-      page.getByRole("link", { name: "Cookies en privacy", exact: true }),
+      page
+        .locator("footer")
+        .getByRole("link", { name: "Cookies en privacy", exact: true }),
     ).toHaveAttribute("href", "/cookies/");
     if (route === "/cookies/") {
       await expect(
