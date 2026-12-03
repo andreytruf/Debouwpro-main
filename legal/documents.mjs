@@ -28,7 +28,7 @@ export function sourceHtml(d) {
 export function documentPrint(d) {
   return printShell(
     d.label + " — CONCEPT v" + d.version,
-    `<div class="print-status"><strong>PLAYGROUND REVIEWKOPIE — CONCEPT v${d.version}</strong><p>Niet juridisch goedgekeurd of in werking getreden. Werkbron: ${esc(d.title)}. Alleen opmaak aangepast; interne publicatiecheck weggelaten. Open invulvelden blijven ter verificatie staan.</p></div>${sourceHtml(d)}`,
+    `<div class="print-status"><strong>REVIEWKOPIE — CONCEPT v${d.version}</strong><p>Niet juridisch goedgekeurd of in werking getreden. Werkbron: ${esc(d.title)}. Alleen opmaak aangepast; interne publicatiecheck weggelaten. Open invulvelden blijven ter verificatie staan.</p></div>${sourceHtml(d)}`,
   ).replace(
     "2026-11-08 · concept 1.0",
     `2026-11-08 · Drive CONCEPT v${d.version}`,

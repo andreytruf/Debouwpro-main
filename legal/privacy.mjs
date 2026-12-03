@@ -1,7 +1,6 @@
 import { documents } from "./documents.mjs";
 import { company } from "./voorwaarden.mjs";
 import { esc } from "./render.mjs";
-const date = "8 november 2026";
 export const notices = [
   {
     slug: "privacy",
@@ -24,11 +23,9 @@ export const notices = [
     slug: "cookieverklaring",
     title: "Cookieverklaring",
     heading: "Helder over<br><em>cookies.</em>",
-    lead: "Geen reclameprofielen. Geen onnodige toestemmingsvragen.",
+    lead: "Cookies zijn als waterdruppels: klein, maar belangrijk",
     summary:
-      "Gecontroleerde Playground-versie: " +
-      date +
-      ". In de huidige websitecode gebruiken we geen cookies, localStorage, sessionStorage of vergelijkbare opslag voor bezoekersmeting, advertenties of voorkeuren.",
+      "De websitecode gebruikt geen cookies, browseropslag of trackers voor bezoekersmeting, advertenties of voorkeuren.",
     sections: [
       [
         "Wat cookies en vergelijkbare technieken doen",
@@ -42,7 +39,7 @@ export const notices = [
       [
         "Technische levering via Cloudflare",
         "Cloudflare levert en beveiligt de website. Daarbij kunnen technische request-, netwerk- en beveiligingsgegevens worden verwerkt, ook zonder dat er een cookie op je apparaat staat. De hosting kan afhankelijk van beveiligingsinstellingen of een beveiligingscontrole technisch noodzakelijke cookies toepassen. Dat is niet hetzelfde als toestemming voor advertenties.",
-        "In de beschreven gewone bezoekcontrole zijn geen door de site geplaatste cookies of browseropslag aangetroffen. Dit is een controle van die versie en die bezoekerssituatie, geen belofte dat de hosting bij elke toekomstige beveiligingscontrole nooit een technisch cookie kan gebruiken. Zie de Privacyverklaring voor gegevensverwerking en Cloudflare voor uitleg over eventuele beveiligingscookies.",
+        "Bij de browsercontrole van de websiteversie voor de lancering zijn geen cookies of browseropslag aangetroffen. Dit is een controle van die versie en die bezoekerssituatie, geen belofte dat de hosting bij elke toekomstige beveiligingscontrole nooit een technisch cookie kan gebruiken. Zie de Privacyverklaring voor gegevensverwerking en Cloudflare voor uitleg over eventuele beveiligingscookies.",
       ],
       [
         "Waarom er geen cookiebanner verschijnt",
@@ -52,11 +49,11 @@ export const notices = [
       [
         "Browserinstellingen en externe links",
         "Via de instellingen van je browser kun je opgeslagen cookies bekijken en verwijderen of opslag blokkeren. De huidige websitekeuzes worden niet blijvend opgeslagen. Een gewone e-mail- of telefoonlink start je eigen app; het beleid van jouw e-mail- of telefoonaanbieder geldt voor die app.",
-        "Deze verklaring beschrijft de Playground-website en niet automatisch allroundklusjesman.nl of andere bestaande websites. Die moeten afzonderlijk worden gecontroleerd. Een gewijzigd aanbod van tools of hostinginstellingen kan een nieuwe controle vereisen.",
+        "Deze verklaring geldt voor de DE BOUW PRO-website. Bij wijzigingen in de website of hostinginstellingen controleren we opnieuw welke technieken worden gebruikt.",
       ],
       [
         "Vragen en wijzigingen",
-        "Heb je vragen over cookies of merk je een onverwacht script of cookie op? Mail hallo@debouwpro.nl en vermeld de pagina en je browser, zonder gevoelige gegevens mee te sturen. De datum bovenaan geeft aan op welke versie deze verklaring is gebaseerd.",
+        "Heb je vragen over cookies of merk je een onverwacht script of cookie op? Mail hallo@debouwpro.nl en vermeld de pagina en je browser, zonder gevoelige gegevens mee te sturen.",
       ],
     ],
     links: [
@@ -94,9 +91,9 @@ const notes = {
 for (const [i, text] of Object.entries(notes))
   privacy.sections[Number(i)].splice(1, 0, text);
 privacy.sections.push([
-  "Feitencheck van de testwebsite",
-  "De testwebsite gebruikt lokale afbeeldingen en scripts. Het contactformulier verwerkt ingevoerde gegevens in je browser en maakt een concept voor je e-mailapp of WhatsApp. De website slaat de invoer niet op en verstuurt zelf geen aanvraag. Kies je voor WhatsApp, dan wordt de ingevulde tekst doorgegeven aan WhatsApp om het bericht voor te bereiden. Je verstuurt het bericht vervolgens zelf. De websitecode bevat geen analytics-tag, marketingpixel, iframe, cookie- of browseropslagfunctie. De browsercontrole en de cookie-pagina beschrijven de onderzochte bezoekerssituatie.",
-  "Cloudflare verzorgt hosting en beveiliging. Voor levering en beveiliging kunnen onder andere IP-adres, tijdstip, opgevraagde URL, browser- en netwerkgegevens worden verwerkt. De publieke responses bevatten ook Cloudflare-netwerkfoutrapportageheaders. Dit is niet hetzelfde als een door DE BOUW PRO geïnstalleerde marketingtracker. Exacte logtermijnen en accountinstellingen zijn niet door deze frontendcontrole vastgesteld.",
+  "Werking van de website en het contactformulier",
+  "De website gebruikt lokale afbeeldingen en scripts. Het contactformulier verwerkt ingevoerde gegevens in je browser en maakt een concept voor je e-mailapp of WhatsApp. De website slaat de invoer niet op en verstuurt zelf geen aanvraag. Kies je voor WhatsApp, dan wordt de ingevulde tekst doorgegeven aan WhatsApp om het bericht voor te bereiden. Je verstuurt het bericht vervolgens zelf. De websitecode bevat geen analytics-tag, marketingpixel, iframe, cookie- of browseropslagfunctie. De browsercontrole en de cookie-pagina beschrijven de onderzochte bezoekerssituatie.",
+  "Cloudflare verzorgt hosting en beveiliging. Voor levering en beveiliging kunnen onder andere IP-adres, tijdstip, opgevraagde URL, browser- en netwerkgegevens worden verwerkt. Afhankelijk van de instellingen kan Cloudflare netwerkfouten rapporteren. Exacte logtermijnen en accountinstellingen zijn niet door deze frontendcontrole vastgesteld.",
   "Voor de fiscale basisadministratie geldt in het algemeen zeven jaar, en voor bepaalde btw-gegevens over onroerende zaken tien jaar. Dit is een wettelijk kader, geen bevestiging dat elke foto of lead zo lang wordt bewaard. Een categorisch bewaarschema moet nog worden vastgesteld.",
   "Cloudflare, Google en Dropbox zijn internationale aanbieders. Er wordt geen uitsluitend Nederlandse of Europese opslag beloofd. De concrete doorgiftegrond en de noodzakelijke waarborgen moeten per gebruikte dienst en account worden gecontroleerd.",
   "Voor een privacyverzoek kun je mailen naar hallo@debouwpro.nl. In beginsel geldt een reactietermijn van één maand; een wettelijk toegestane verlenging wordt binnen die eerste maand toegelicht. Stuur niet uit jezelf een volledig identiteitsbewijs. Een websitebezoek of adviesvraag is geen toestemming voor marketing of portfolio-publicatie.",

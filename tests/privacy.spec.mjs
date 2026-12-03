@@ -33,6 +33,17 @@ for (const route of ["/privacy/", "/cookies/"]) {
     await expect(page.locator("#onderdeel-2")).toBeInViewport();
     await page.reload();
     await expect(page.locator("#onderdeel-2")).toBeInViewport();
+    await expect(
+      page.getByRole("link", { name: "Cookies en privacy", exact: true }),
+    ).toHaveAttribute("href", "/cookies/");
+    if (route === "/cookies/") {
+      await expect(
+        page.getByText(
+          "Cookies zijn als waterdruppels: klein, maar belangrijk",
+          { exact: true },
+        ),
+      ).toBeVisible();
+    }
     for (const slug of ["privacy/", "cookies/", "algemene-voorwaarden"])
       await expect(page.locator(`footer a[href="/${slug}"]`)).toHaveCount(1);
     expect((await request.get("/legal/privacy.mjs")).status()).toBe(404);
@@ -41,8 +52,13 @@ for (const route of ["/privacy/", "/cookies/"]) {
 test("current website uses no application cookies, browser storage or external page requests", async ({
   browser,
 }) => {
-  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const context = await browser.newContext({
+    reducedMotion: "reduce",
+    viewport: { width: 390, height: 900 },
+  });
   const page = await context.newPage();
+  const responses = [];
+  context.on("response", (response) => responses.push(response));
   const external = [];
   page.on("request", (r) => {
     if (new URL(r.url()).origin !== "http://127.0.0.1:8787")
@@ -50,6 +66,14 @@ test("current website uses no application cookies, browser storage or external p
   });
   for (const route of [
     "/",
+    "/woningrenovatie/",
+    "/badkamerrenovatie/",
+    "/keukenrenovatie/",
+    "/installatiewerk/",
+    "/vloeren/",
+    "/vloerverwarming/",
+    "/graafwerk/",
+    "/zakelijk-onderhoud/",
     "/energy",
     "/energy/tesla",
     "/energy/ecoflow",
@@ -61,16 +85,38 @@ test("current website uses no application cookies, browser storage or external p
     "/privacy/",
     "/cookies/",
   ]) {
-    await page.goto("http://127.0.0.1:8787" + route);
+    const response = await page.goto("http://127.0.0.1:8787" + route);
+    expect(response.status(), route).toBe(200);
+    if (route === "/") {
+      const form = page.locator("#offerte");
+      await form.getByRole("button", { name: "Open e-mailconcept" }).click();
+      await expect(form.locator(":invalid").first()).toBeVisible();
+      await form.getByLabel("Naam").fill("Test");
+      await form.getByLabel("E-mailadres").fill("test@example.com");
+      await form.getByLabel("Bericht").fill("Testbericht");
+      await form.locator("select").selectOption("Complete woningrenovatie");
+      expect(await form.evaluate((element) => element.checkValidity())).toBe(
+        true,
+      );
+    }
     if (route === "/energy")
       await page.getByRole("button", { name: "Warmte", exact: true }).click();
     expect(await context.cookies()).toEqual([]);
     expect(
-      await page.evaluate(() => ({
+      await page.evaluate(async () => ({
         local: Object.keys(localStorage),
         session: Object.keys(sessionStorage),
+        indexedDB: await indexedDB.databases(),
+        caches: await caches.keys(),
+        workers: (await navigator.serviceWorker.getRegistrations()).length,
       })),
-    ).toEqual({ local: [], session: [] });
+    ).toEqual({
+      local: [],
+      session: [],
+      indexedDB: [],
+      caches: [],
+      workers: 0,
+    });
     expect(
       await page
         .locator('form:not(#offerte),iframe,script[src^="http"]')
@@ -80,5 +126,9 @@ test("current website uses no application cookies, browser storage or external p
       await expect(page.locator(`footer a[href="/${slug}"]`)).toHaveCount(1);
   }
   expect(external).toEqual([]);
+  const cookieHeaders = await Promise.all(
+    responses.map((response) => response.headerValue("set-cookie")),
+  );
+  expect(cookieHeaders.filter(Boolean)).toEqual([]);
   await context.close();
 });
