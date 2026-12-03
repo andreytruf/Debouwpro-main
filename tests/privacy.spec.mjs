@@ -132,3 +132,41 @@ test("current website uses no application cookies, browser storage or external p
   expect(cookieHeaders.filter(Boolean)).toEqual([]);
   await context.close();
 });
+
+test("the informational cookie notice can be closed from the keyboard", async ({
+  page,
+  context,
+}) => {
+  for (const [width, route] of [
+    [320, "/graafwerk/"],
+    [1440, "/"],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(route);
+    const notice = page.getByRole("complementary", {
+      name: "Cookies en privacy",
+    });
+    await expect(notice).toBeVisible();
+    await expect(
+      notice.getByText(
+        "Cookies zijn als waterdruppels: klein, maar belangrijk. Deze website gebruikt geen trackingcookies.",
+      ),
+    ).toBeVisible();
+    await expect(notice).toHaveCSS("position", "static");
+    const link = notice.getByRole("link", { name: "Cookies en privacy" });
+    await link.focus();
+    await page.keyboard.press("Tab");
+    await expect(notice.getByRole("button", { name: "Sluiten" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(notice).toBeHidden();
+    await expect(page.getByRole("main")).toBeFocused();
+    expect(await context.cookies()).toEqual([]);
+    expect(
+      await page.evaluate(() => sessionStorage.length + localStorage.length),
+    ).toBe(0);
+    await page.reload();
+    await expect(notice).toBeVisible();
+    await link.click();
+    await expect(page).toHaveURL(/\/cookies\/$/);
+  }
+});

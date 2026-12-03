@@ -42,8 +42,8 @@ export const notices = [
         "Bij de browsercontrole van de websiteversie voor de lancering zijn geen cookies of browseropslag aangetroffen. Dit is een controle van die versie en die bezoekerssituatie, geen belofte dat de hosting bij elke toekomstige beveiligingscontrole nooit een technisch cookie kan gebruiken. Zie de Privacyverklaring voor gegevensverwerking en Cloudflare voor uitleg over eventuele beveiligingscookies.",
       ],
       [
-        "Waarom er geen cookiebanner verschijnt",
-        "Deze versie laadt geen dienst waarvoor wij eerst toestemming voor tracking moeten vragen. Een venster met Accepteren en Weigeren zou daarom nu geen daadwerkelijke trackingkeuze bieden. Je hoeft niet akkoord te gaan met privacyvoorwaarden om de pagina’s te lezen of ons te benaderen.",
+        "Wat de cookiemelding doet",
+        "De cookiemelding informeert je over deze website. Met Sluiten verberg je de melding op de geopende pagina. De site bewaart die keuze niet, waardoor de melding bij een volgende pagina opnieuw kan verschijnen.",
         "Als later toestemmingsplichtige analytics, advertentiepixels of embeds worden toegevoegd, mogen die pas na een geldige keuze worden geladen. Weigeren en later intrekken moeten dan eenvoudig mogelijk zijn. Op dit moment staat zulke optionele tracking niet aan.",
       ],
       [

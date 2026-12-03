@@ -1,3 +1,15 @@
+const cookieNotice = document.querySelector(".cookie-notice");
+const closeNotice = cookieNotice?.querySelector("button");
+if (closeNotice) {
+  closeNotice.hidden = false;
+  closeNotice.addEventListener("click", () => {
+    cookieNotice.hidden = true;
+    const main = document.querySelector("main");
+    main?.setAttribute("tabindex", "-1");
+    main?.focus({ preventScroll: true });
+  });
+}
+
 // Progressive enhancement: navigation and content also work without JavaScript.
 const toggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#navigation");
