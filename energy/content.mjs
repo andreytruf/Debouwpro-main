@@ -28,11 +28,11 @@ export const brands = [
     specs: [
       [
         "Powerwall",
-        "13,5 kWh energiecapaciteit per unit; exacte uitvoering en uitbreiding volgens het actuele Nederlandse model.",
+        "Powerwall 3P: 13,5 kWh opslag, geïntegreerde zonne-omvormer en ondersteuning voor uitbreiding met Powerwall 3 Expansion (13,5 kWh extra per module). De exacte systeemconfiguratie wordt vooraf bepaald.",
       ],
       [
         "Wall Connector",
-        "Tot 22 kW op een geschikte driefasenaansluiting; de auto en aansluiting bepalen het werkelijke laadvermogen.",
+        "Gen 3: tot 22 kW op drie fasen (32 A), met een Type 2-kabel van 7,3 m. De auto en aansluiting bepalen het laadvermogen. Voor installatie vanaf 1 januari 2027 toetsen we de actuele EU-interoperabiliteitseisen en kiezen we een daarvoor geschikte uitvoering.",
       ],
       [
         "Aansturing laadpunt",
@@ -65,8 +65,8 @@ export const brands = [
         "Dat hangt af van de ontworpen back-upconfiguratie, beschikbaar vermogen en instellingen. We leggen vooraf vast welke functies en verbruikers worden ondersteund.",
       ],
       [
-        "Zijn jullie officieel Tesla-installateur?",
-        "We vermelden geen officiële partner- of certificeringsstatus. Eventuele vereiste merkautorisatie, levering en uitvoering worden vóór een opdracht bevestigd.",
+        "Zijn jullie aangesloten bij het Tesla Partner Program?",
+        "DE BOUW PRO is aangesloten bij het Tesla Partner Program. De beschikbare producten, vereiste installatiebevoegdheden en planning bevestigen we vóór opdracht.",
       ],
     ],
     sources: [
@@ -75,6 +75,8 @@ export const brands = [
         "Tesla — Wall Connector",
         "https://shop.tesla.com/nl_nl/product/wall-connector",
       ],
+      ["Tesla — Powerwall 3P en Expansion", "https://www.tesla.com/nl_NL/support/energy/powerwall/learn/how-powerwall-works"],
+      ["EU — actuele interoperabiliteitseisen laadpunten", "https://eur-lex.europa.eu/eli/reg/2023/1804"],
     ],
     related: ["ecoflow", "peblar", "goodwe"],
   },
@@ -294,6 +296,10 @@ export const brands = [
         "3,7 kW op één fase of tot 11 kW op drie fasen volgens de huidige Home-productpagina.",
       ],
       [
+        "Peblar Home Plus",
+        "Tot 22 kW op drie fasen (32 A); beschikbaarheid en geschiktheid voor de geplande installatie vooraf controleren.",
+      ],
+      [
         "Business",
         "7,4 kW op één fase of tot 22 kW op drie fasen. Vaste kabel 5/7,5 m, socket of socket met shutter; MID-meting en Eichrecht-variant.",
       ],
@@ -326,7 +332,7 @@ export const brands = [
     faq: [
       [
         "Is ieder Peblar-laadpunt 22 kW?",
-        "Nee. De huidige Home-productpagina noemt maximaal 11 kW op drie fasen. Andere series of uitvoeringen kunnen andere vermogens hebben. De offerte vermeldt het exacte model.",
+        "Nee. De huidige Home-productpagina noemt maximaal 11 kW op drie fasen. Home Plus en Business ondersteunen maximaal 22 kW op een passende driefasenaansluiting. De offerte vermeldt het exacte model en de actuele installatievoorwaarden.",
       ],
       [
         "Wat is load balancing?",
@@ -345,6 +351,7 @@ export const brands = [
       ],
       ["Peblar — Dual en specificaties", "https://peblar.com/chargers/dual"],
       ["Peblar — integraties", "https://peblar.com/integrations"],
+      ["Peblar — installatie-eisen", "https://support.peblar.com/hc/nl-nl/articles/40470217637778-Wat-zijn-de-installatie-eisen-voor-een-Peblar-lader"],
     ],
     related: ["tesla", "ecoflow", "goodwe"],
   },

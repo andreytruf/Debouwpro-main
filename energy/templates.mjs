@@ -124,7 +124,7 @@ export function renderLanding(home) {
    )
    .join(
      "",
-   )}</div><p class="filter-status" aria-live="polite" aria-atomic="true"></p><div class="energy-cards">${brands.map(card).join("")}</div><p class="energy-note">Merknamen dienen ter productidentificatie. We claimen geen officiële partner- of installateursstatus. Beschikbaarheid en uitvoeringsvoorwaarden bevestigen we vóór opdracht.</p></section>
+   )}</div><p class="filter-status" aria-live="polite" aria-atomic="true"></p><div class="energy-cards">${brands.map(card).join("")}</div><p class="energy-note">Merknamen dienen ter productidentificatie. Beschikbaarheid, productspecifieke autorisaties en uitvoeringsvoorwaarden bevestigen we vóór opdracht.</p></section>
  <section class="section energy-dark" id="samenspel"><div class="shell">${head("04 / De kracht van het samenspel", "Je dak. Je batterij.<br>Je auto. <em>Eén plan.</em>", "Overdag opwekken, energie bewaren en laden op een passend moment. Niet als losse apparaten, maar als onderdelen van een zorgvuldig afgestemde installatie.")} ${flow()}<div class="integration-bottom"><p>Een verbinding op papier is nog geen werkend systeem. We controleren omvormer, batterij, meting en laadregeling op hun concrete mogelijkheden. Dezelfde aandacht gaat naar kabelroutes, veiligheid en een rustige afwerking.</p><a class="text-link" href="#contact">Bespreek een geïntegreerd plan ${arrow}</a></div></div></section>
  <section class="section shell">${head("05 / Waarom DE BOUW PRO Energy?", "Techniek die klopt.<br>Ook in je <em>interieur.</em>")}<div class="energy-benefits">${[
    [
@@ -168,7 +168,6 @@ export function renderLanding(home) {
        `<li class="reveal"><span class="step-number">0${i + 1}<span aria-hidden="true">—</span></span><h3>${t}</h3><p>${p}</p></li>`,
    )
    .join("")}</ol></div></section>
- <section class="section shell energy-projects">${head("07 / Uit de praktijk", "Echte woningen.<br>Echte <em>oplossingen.</em>")}<div class="project-placeholder"><span class="placeholder-mark" aria-hidden="true">+</span><div><h3>Hier komen onze Energy-projecten.</h3><p>We voegen alleen eigen projectfoto’s en beschrijvingen toe nadat ze zijn gecontroleerd en voor publicatie zijn vrijgegeven.</p><span>Projectgalerij in voorbereiding · nog geen projecten gepubliceerd</span></div></div></section>
  ${faqs(landingFAQ)}${contact()}`;
   return shell(home, {
     title: "PRO ENERGY · Slimme energie in Utrecht | DE BOUW PRO",
