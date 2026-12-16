@@ -27,7 +27,7 @@ for await (const file of glob("**/index.html", { cwd: "dist" })) {
   const path = `dist/${file}`;
   let html = await readFile(path, "utf8");
   if (indexable.has(route)) {
-    html = html.replace(/^[\t ]*<meta\b[^>]*\bname=["\']robots["\'][^>]*>[\t ]*\r?\n?/gim, "");
+    html = html.replace(/<meta\b[^>]*\bname=["\']robots["\'][^>]*>[\t ]*\r?\n?/gim, "");
     pages.push(url.href);
   } else if (!/<meta\b[^>]*\bname=["\']robots["\'][^>]*>/i.test(html)) {
     html = html.replace("</head>", '  <meta name="robots" content="noindex, nofollow">\n</head>');
