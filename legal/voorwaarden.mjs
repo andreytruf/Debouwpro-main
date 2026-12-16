@@ -3,7 +3,7 @@ export const version = "2026-11-08 · concept 1.0";
 export const company = {
   name: "DE BOUW PRO",
   kvk: "55345344",
-  address: "Veldzigt 18, De Meern",
+  address: "Veldzigt 18 J, 3454 PW De Meern",
   email: "hallo@debouwpro.nl",
   phone: "+31 6 12350850",
 };
