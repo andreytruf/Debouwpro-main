@@ -38,7 +38,7 @@ await buildServices();
 const cookieNotice = `
 <aside class="cookie-notice" aria-label="Cookies en privacy">
   <div class="shell cookie-notice-inner">
-    <p>Cookies zijn als waterdruppels: klein, maar belangrijk. Deze website gebruikt geen trackingcookies.</p>
+    <p>Deze website gebruikt geen trackingcookies.</p>
     <a href="/cookies/">Cookies en privacy</a>
     <button type="button" hidden>Sluiten</button>
   </div>

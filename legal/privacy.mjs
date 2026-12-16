@@ -23,7 +23,7 @@ export const notices = [
     slug: "cookieverklaring",
     title: "Cookieverklaring",
     heading: "Helder over<br><em>cookies.</em>",
-    lead: "Cookies zijn als waterdruppels: klein, maar belangrijk",
+    lead: "Lees hoe deze website omgaat met cookies en persoonsgegevens",
     summary:
       "De websitecode gebruikt geen cookies, browseropslag of trackers voor bezoekersmeting, advertenties of voorkeuren.",
     sections: [

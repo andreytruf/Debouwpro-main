@@ -41,7 +41,7 @@ for (const route of ["/privacy/", "/cookies/"]) {
     if (route === "/cookies/") {
       await expect(
         page.getByText(
-          "Cookies zijn als waterdruppels: klein, maar belangrijk",
+          "Lees hoe deze website omgaat met cookies en persoonsgegevens",
           { exact: true },
         ),
       ).toBeVisible();
@@ -151,7 +151,7 @@ test("the informational cookie notice can be closed from the keyboard", async ({
     await expect(notice).toBeVisible();
     await expect(
       notice.getByText(
-        "Cookies zijn als waterdruppels: klein, maar belangrijk. Deze website gebruikt geen trackingcookies.",
+        "Deze website gebruikt geen trackingcookies.",
       ),
     ).toBeVisible();
     await expect(notice).toHaveCSS("position", "static");
