@@ -16,6 +16,7 @@ await mkdir("dist");
 for (const path of ["index.html", "robots.txt", "_headers", "assets"]) {
   await cp(path, `dist/${path}`, { recursive: true });
 }
+await rm("dist/assets/legal", { recursive: true, force: true });
 const home = await readFile("index.html", "utf8");
 const fallback = await readFile("404.html", "utf8");
 const sharedRegion = (tag) =>

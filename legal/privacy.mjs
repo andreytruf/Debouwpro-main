@@ -1,4 +1,3 @@
-import { documents } from "./documents.mjs";
 import { company } from "./voorwaarden.mjs";
 import { esc } from "./render.mjs";
 export const notices = [
@@ -68,36 +67,40 @@ export const notices = [
     ],
   },
 ];
-// Drive v0.1 remains the drafting source; audit annotations are explicitly separate.
 const privacy = notices[0];
-privacy.slug = "privacy";
-privacy.title = "Privacyverklaring · CONCEPT v0.1";
 privacy.summary =
-  "CONCEPT — preview voor juridische en feitelijke controle. Gebaseerd op document 06 uit Google Drive, versie 0.1 van 8 november 2026. Geen definitief vastgestelde privacyverklaring. Open punten zijn hieronder herkenbaar aangegeven.";
-privacy.sections = [];
-for (const line of documents[5].content.split("\n").slice(3)) {
-  if (/^\d+\. /.test(line))
-    privacy.sections.push([line.replace(/^\d+\. /, "")]);
-  else if (line.trim() && privacy.sections.length)
-    privacy.sections.at(-1).push(line);
-}
-const notes = {
-  0: "CONTROLEPUNT — De eigenaar bevestigde DE BOUW PRO, KvK 55345344 en het websiteadres Veldzigt 18, De Meern. De volledige juridische naam en rechtsvorm zijn nog niet onafhankelijk aan een actueel registeruittreksel getoetst. De open velden van de Drive-werkversie blijven daarom zichtbaar.",
-  3: "FEITENCHECK — De eigenaar bevestigde Gmail, zakelijke e-mailadressen op debouwpro.nl, Dropbox en Google Drive. Google Workspace en Jortt zijn in de bron slechts voorbeelden en hier niet als gebruikte diensten bevestigd. Accounttype, rolverdeling, overeenkomsten en doorgiften vereisen nog controle.",
-  4: "CONTROLEPUNT — Een optionele keuze voor beperkte AI-bewerking staat afzonderlijk in formulier 05. Welke AI-diensten, uploadinstellingen en bewaartermijnen daadwerkelijk voor projectbeelden zijn gebruikt, is nog niet geïnventariseerd. Er wordt geen bestaande toestemming of veilige externe verwerking verondersteld.",
-  5: "CONTROLEPUNT — Werkelijke bewaartermijnen voor leads, foto’s, projectdossiers, mailboxen en backups zijn nog niet bevestigd. De placeholders hieronder zijn open werkpunten, geen reeds toegepaste termijnen.",
-  6: "CONTROLEPUNT — De hieronder genoemde beperking van dossiertoegang en de overige accountmaatregelen zijn ontwerpuitgangspunten, niet technisch geverifieerd. Voor de website zijn HTTPS en beveiligingsheaders vastgesteld; MFA, maprechten, backups, verwerkersafspraken en internationale doorgiften moeten nog apart worden getoetst.",
-};
-for (const [i, text] of Object.entries(notes))
-  privacy.sections[Number(i)].splice(1, 0, text);
-privacy.sections.push([
-  "Werking van de website en het contactformulier",
-  "De website gebruikt lokale afbeeldingen en scripts. Het contactformulier verwerkt ingevoerde gegevens in je browser en maakt een concept voor je e-mailapp of WhatsApp. De website slaat de invoer niet op en verstuurt zelf geen aanvraag. Kies je voor WhatsApp, dan wordt de ingevulde tekst doorgegeven aan WhatsApp om het bericht voor te bereiden. Je verstuurt het bericht vervolgens zelf. De websitecode bevat geen analytics-tag, marketingpixel, iframe, cookie- of browseropslagfunctie. De browsercontrole en de cookie-pagina beschrijven de onderzochte bezoekerssituatie.",
-  "Cloudflare verzorgt hosting en beveiliging. Voor levering en beveiliging kunnen onder andere IP-adres, tijdstip, opgevraagde URL, browser- en netwerkgegevens worden verwerkt. Afhankelijk van de instellingen kan Cloudflare netwerkfouten rapporteren. Exacte logtermijnen en accountinstellingen zijn niet door deze frontendcontrole vastgesteld.",
-  "Voor de fiscale basisadministratie geldt in het algemeen zeven jaar, en voor bepaalde btw-gegevens over onroerende zaken tien jaar. Dit is een wettelijk kader, geen bevestiging dat elke foto of lead zo lang wordt bewaard. Een categorisch bewaarschema moet nog worden vastgesteld.",
-  "Cloudflare, Google en Dropbox zijn internationale aanbieders. Er wordt geen uitsluitend Nederlandse of Europese opslag beloofd. De concrete doorgiftegrond en de noodzakelijke waarborgen moeten per gebruikte dienst en account worden gecontroleerd.",
-  "Voor een privacyverzoek kun je mailen naar hallo@debouwpro.nl. In beginsel geldt een reactietermijn van één maand; een wettelijk toegestane verlenging wordt binnen die eerste maand toegelicht. Stuur niet uit jezelf een volledig identiteitsbewijs. Een websitebezoek of adviesvraag is geen toestemming voor marketing of portfolio-publicatie.",
-]);
+  "Hier lees je hoe DE BOUW PRO persoonsgegevens gebruikt en welke rechten je hebt.";
+privacy.sections = [
+  [
+    "Wie is verantwoordelijk?",
+    "DE BOUW PRO is de handelsnaam van de eenmanszaak van Andrey Trufanov, Veldzigt 18 J, 3454 PW De Meern, KvK 55345344. Voor vragen over persoonsgegevens of een privacyverzoek: hallo@debouwpro.nl."
+  ],
+  [
+    "Welke gegevens gebruiken we en waarom?",
+    "Aanvragen en offertes. We gebruiken je naam, contactgegevens en gegevens over de klus, zoals het werkadres, omschrijving, maten en foto’s die je meestuurt. Hiermee beantwoorden we je vraag en maken we op jouw verzoek een offerte of bereiden we de opdracht voor. Bij contact namens een organisatie gebruiken we zakelijke contactgegevens voor de communicatie en uitvoering; het gerechtvaardigd belang is het behandelen en afstemmen van zakelijke aanvragen.",
+    "Uitvoering en service. We gebruiken voor de uitvoering gegevens over afspraken, toegang, werkzaamheden, oplevering, facturering, klachten en herstel. Dat doen we voor de uitvoering van de overeenkomst, voor wettelijke verplichtingen en, waar nodig, voor het gerechtvaardigde belang om afspraken te documenteren, de veiligheid te waarborgen en rechten vast te stellen of te verdedigen.",
+    "Projectfoto’s. We maken of ontvangen waar nodig foto’s om werkzaamheden, staat van het pand, oplevering of gebreken vast te leggen. Dat gebeurt voor de uitvoering van de opdracht of voor het onderbouwen van afspraken en herstel. Het feit dat we projectfoto’s voor je dossier gebruiken, geeft ons geen toestemming om herkenbare foto’s voor reclame of het portfolio te publiceren. Als we herkenbare foto’s voor dat doel willen gebruiken, vragen we afzonderlijk toestemming. Je kunt die voor toekomstig gebruik intrekken. Stuur geen identiteitsbewijzen of andere gevoelige gegevens mee als we daar niet om vragen.",
+    "Bezoek aan de website. Voor het leveren en beveiligen van de site kan de hostingdienst technische gegevens verwerken, zoals je IP-adres, bezochte URL, tijdstip en informatie over je browser en netwerk. Het gerechtvaardigd belang is dat de site werkt en wordt beschermd tegen misbruik.",
+    "Als we gegevens nodig hebben voor een offerte, opdracht of wettelijke verplichting, kan het ontbreken ervan betekenen dat we die stap niet kunnen uitvoeren. We nemen geen besluiten met uitsluitend geautomatiseerde verwerking die rechtsgevolgen of vergelijkbare aanmerkelijke gevolgen voor je hebben."
+  ],
+  [
+    "Hoe werkt het formulier?",
+    "Je vult de aanvraag in op je eigen apparaat. Het formulier op deze versie van de site maakt een concept voor je e-mailprogramma of WhatsApp; de site zelf verstuurt en bewaart de invoer niet. Kies je voor WhatsApp, dan geeft je browser de ingevulde tekst door aan WhatsApp om het bericht klaar te zetten. Je kiest vervolgens zelf of je het bericht verstuurt. Wil je dat niet, kies dan e-mail."
+  ],
+  [
+    "Met wie delen we gegevens?",
+    "We delen alleen gegevens die relevant zijn voor het doel: met diensten voor hosting, zakelijke e-mail en dossieropslag, boekhouding en facturering; met uitvoerders, leveranciers en planningspartners voor hun deel van de opdracht; en waar nodig met een accountant, verzekeraar, juridisch adviseur of bevoegde instantie. Als je WhatsApp kiest, verwerkt die dienst de gegevens volgens zijn eigen voorwaarden. Bij gegevens die we via een opdrachtgever, bewoner of montagepartner ontvangen, gebruiken we die voor dezelfde hiervoor beschreven werkzaamheden.",
+    "Sommige leveranciers kunnen buiten de EER verwerken. Als daarbij sprake is van doorgifte, is daarvoor een geldige grondslag onder hoofdstuk V AVG nodig. Bij ons kun je opvragen welke doorgifte en waarborg voor jouw gegevens van toepassing zijn."
+  ],
+  [
+    "Hoe lang bewaren we gegevens?",
+    "Voor aanvragen die geen opdracht worden, tellen afhandeling, een redelijke mogelijkheid tot opvolging en eventuele onderbouwing van een geschil mee bij het bepalen van de bewaartermijn. Voor een uitgevoerd project tellen de uitvoering, oplevering, nazorg en de relevante wettelijke of overeengekomen claimtermijnen mee. Bewijsstukken met een fiscale bewaarplicht bewaren we volgens de wettelijke termijn: doorgaans 7 jaar en voor bepaalde btw-gegevens over onroerende zaken 10 jaar. Die termijn geldt niet automatisch voor alle foto’s, berichten of aanvragen. Technische hostlogs volgen de ingestelde bewaartermijn, rekening houdend met beveiligingsincidenten waarvoor gegevens langer nodig zijn."
+  ],
+  [
+    "Jouw rechten",
+    "Je kunt vragen om inzage, correctie, verwijdering, beperking, overdracht of bezwaar maken. Welk recht geldt, hangt af van de situatie en de grondslag. Toestemming kun je altijd intrekken voor toekomstig gebruik; de eerdere verwerking blijft daardoor niet automatisch onrechtmatig. Mail hallo@debouwpro.nl. We reageren in beginsel binnen één maand en laten binnen die termijn weten als een wettelijke verlenging nodig is. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens."
+  ]
+];
 notices[1].slug = "cookies";
 export function renderNotice(home, n) {
   const header = home
