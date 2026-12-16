@@ -1,6 +1,32 @@
 /*
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+
+/privacy
+  X-Robots-Tag: noindex, nofollow
+
+/privacy/*
+  X-Robots-Tag: noindex, nofollow
+
+/cookies
+  X-Robots-Tag: noindex, nofollow
+
+/cookies/*
+  X-Robots-Tag: noindex, nofollow
+
+/algemene-voorwaarden
+  X-Robots-Tag: noindex, nofollow
+
+/algemene-voorwaarden/*
+  X-Robots-Tag: noindex, nofollow
+
+/404.html
+  X-Robots-Tag: noindex, nofollow
+
+/assets/legal/*
+  X-Robots-Tag: noindex, nofollow
+
+/*.pdf
+  X-Robots-Tag: noindex, nofollow

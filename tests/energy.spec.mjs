@@ -25,16 +25,13 @@ for (const route of routes) {
       await page.setViewportSize({ width, height: 900 });
       const response = await page.goto(route);
       expect(response.status()).toBe(200);
-      expect(response.headers()["x-robots-tag"]).toContain("noindex");
+      expect(response.headers()["x-robots-tag"] ?? "").not.toMatch(/noindex|nofollow/);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         "content",
         /.+/,
       );
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-        "content",
-        /noindex/,
-      );
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
       await expect(
         page.locator('#navigation a[href="/energy"]'),
       ).toHaveAttribute("href", "/energy");

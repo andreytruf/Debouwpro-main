@@ -90,7 +90,7 @@ test("Cloudflare headers, missing paths and source isolation", async ({
   request,
 }) => {
   const home = await request.get("/");
-  expect(home.headers()["x-robots-tag"]).toContain("noindex");
+  expect(home.headers()["x-robots-tag"] ?? "").not.toMatch(/noindex|nofollow/);
   expect(home.headers()["content-security-policy"]).toContain(
     "default-src 'self'",
   );
@@ -168,7 +168,7 @@ test("flooring and excavation are linked from expertise", async ({
   ).toHaveAttribute("href", /^mailto:hallo@debouwpro\.nl/);
   const excavation = await request.get("/graafwerk/");
   expect(excavation.status()).toBe(200);
-  expect(excavation.headers()["x-robots-tag"]).toContain("noindex");
+  expect(excavation.headers()["x-robots-tag"] ?? "").not.toMatch(/noindex|nofollow/);
   await page.goto("/");
   await page.getByRole("link", { name: "Bekijk vloerafwerking" }).click();
   await expect(page).toHaveURL(/\/vloeren\/$/);
