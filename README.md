@@ -23,15 +23,9 @@ Use Node.js 22 or newer. Run `npm ci`, `npm run check`, `npx playwright install 
 
 ## SEO and privacy at launch
 
-The current candidate uses production canonicals and a prelaunch sitemap. All pages carry `noindex, nofollow`, the static response header repeats that policy, and robots.txt disallows crawling.
+Main indexes the reviewed homepage, service pages, and Energy pages after production deploy. `scripts/build-seo.mjs` lists those canonical URLs in `sitemap.xml`, and `robots.txt` allows crawling and advertises the sitemap. Legal/support pages and 404s retain `noindex`; unpublished documents are not deployed. Test and Playground are separate builds and are unchanged.
 
-After the domain is live and selective indexing is separately approved:
-
-1. Verify HTTPS, the preferred hostname and the homepage canonical. Give only `/` an indexable response. Remove its robots meta restriction and replace the blanket `X-Robots-Tag` with rules that keep `noindex` on all other HTML routes, including route variants. Keep `noindex` on draft PDFs via HTTP headers.
-2. Allow Googlebot and OAI-SearchBot to fetch public URLs and required assets. Draft URLs must be crawlable so bots can read their `noindex`; do not use robots.txt to hide them. Check Cloudflare bot, AI crawler, WAF and challenge rules for conflicts. For content that needs confidentiality, require authentication.
-3. Publish a sitemap listing only the canonical homepage. Confirm both bots can fetch the homepage and representative drafts, that redirect targets preserve the intended policy, and that no draft is in the sitemap. Submit it in Google Search Console and inspect the homepage URL. Keep Test on its existing prelaunch policy.
-
-Run `PRIVACY_AUDIT_BASE=<approved-URL> node scripts/audit-privacy.mjs` after each environment goes live. Verify Cloudflare reporting and service settings separately. Resolve legal entity details, retention, service agreements and AI photo processing before launch. The legal documents remain CONCEPT. The proposed 24/60-month guarantee requires approval before promotional use.
+After an approved deploy, verify HTTPS, www redirection, public robots metadata and response headers, robots.txt and sitemap.xml. Use Google Search Console for live URL inspection and sitemap submission. A crawler must fetch each page to decide whether it will appear in results.
 
 ## Rollback
 
